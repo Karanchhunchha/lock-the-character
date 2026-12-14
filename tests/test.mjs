@@ -1,0 +1,15 @@
+import { FORMULA } from "../main.mjs";
+let pass = 0, fail = 0;
+const t = (name, ok) => { ok ? pass++ : fail++; console.log((ok ? "ok " : "FAIL ") + name); };
+t("formula <= 1000 chars", FORMULA.length <= 1000);
+t("original character named", FORMULA.includes("NILO (original)"));
+t("identity anchors", /amber eyes/.test(FORMULA) && /palette/.test(FORMULA) && /proportions/.test(FORMULA));
+t("reference sheet", FORMULA.includes("REF SHEET") && FORMULA.includes("expressions"));
+t("shot template + negative", FORMULA.includes("SHOT TEMPLATE") && FORMULA.includes("NEG:"));
+t("continuity seed/ref/LoRA", /seed 4217/.test(FORMULA) && FORMULA.includes("LoRA"));
+t("voice + lip-sync + loudness", FORMULA.includes("lip-sync") && FORMULA.includes("-14 LUFS"));
+t("QC + export", FORMULA.includes("QC GATE") && FORMULA.includes("1080x1920"));
+t("troubleshooting", FORMULA.includes("FIXES:"));
+t("numbered steps", ["1 ", "2 ", "3 ", "4 ", "5 "].every((s) => FORMULA.includes(s)));
+console.log(`chars=${FORMULA.length} tests ${pass}/${pass + fail}`);
+if (fail) process.exit(1);
